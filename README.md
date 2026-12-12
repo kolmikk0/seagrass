@@ -4,6 +4,8 @@ A minimal, low-resource work-breaks + late-night-reminder app that lives in the
 system tray. Written in C++ with [Dear ImGui](https://github.com/ocornut/imgui)
 (stock look) and a [zserge/tray](https://github.com/zserge/tray) icon.
 
+> **Note:** some of the code in this repository was written with AI assistance.
+
 ## Features
 - **Work breaks** — work → short break → … → long break, configurable (minutes
   and seconds).
@@ -66,13 +68,11 @@ threads and communicate only through the atomics in `App`.
   nix shell's gdk-pixbuf has no SVG loader, so the PNG is the one that renders)
 - `Makefile`, `flake.nix`
 
-## How this was built
-Design decisions here; implementation written with an AI coding agent. The shape
-is the interesting part: one process, three threads joined only by atomics, an
-ImGui panel instead of a toolkit, and a render loop that sleeps when nothing
-changes so it can sit in the tray all day without showing up in `top`. Using an
-agent to type it faster does not change who owns those decisions — the two-order
-footprint gap against the Electron break apps is the point.
+## Design notes
+The shape is the point: one process, three threads joined only by the atomics in
+`App`, an ImGui panel instead of a toolkit, and a render loop that sleeps when
+nothing changes, so it can sit in the tray all day without showing up in `top`.
+The footprint gap against the Electron break apps is two orders of magnitude.
 
 ## Roadmap (later)
 - Cross-platform tray/notification backends (macOS / Windows)
