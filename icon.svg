@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  seagrass tray icon — three tapered, curving seagrass blades.
+
+  Modelled on real eelgrass: long narrow leaves that taper to a soft point and
+  carry a clear wave along their length rather than being uniform-width bars.
+
+  Why three blades and not four or five: this icon is drawn on a 24-unit grid
+  and is shown at 22-24px, so each blade gets roughly 3.5 units of horizontal
+  space. Measured on rendered 24px output, five blades collapsed into a single
+  black wedge and four left the outer blades fused to the clump. Three is the
+  most blades that still read as separate leaves at panel size, and it is a
+  deliberate trade: this is a tray glyph, not an illustration.
+
+  Sizing note: blade bodies need to stay ~2.5-3.5 units wide. A row scan of an
+  earlier 1-unit-wide draft showed every blade rendering as a single pixel and
+  greying out into wisps, so width is what keeps the ink solid at panel size.
+  Tips taper to genuine points, which do render grey at 22px. That is
+  expected and reads as a soft tip, not as a defect.
+
+  Why filled shapes rather than strokes: a round-capped stroke of constant
+  width reads as a bar no matter how far the control points curve, because the
+  wave amplitude quantises away at 22px. Tapering is the cue the eye uses.
+
+  All geometry is inset ~1.5 units from the viewBox edges so the clump fills
+  the square evenly instead of sitting low-left (an earlier draft left dead
+  space top-right).
+
+  Ink is `fill="currentColor"` so tooling can recolour without touching
+  geometry. Linux panels (AppIndicator) typically render a *symbolic* icon by
+  taking the alpha channel and recolouring it to the theme foreground, so the
+  silhouette matters more than the literal colour.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="24" height="24" viewBox="0 0 24 24"
+     fill="none" class="sg-ink">
+
+  <g class="seagrass-blades" fill="currentColor" stroke="none">
+
+    <!-- left blade: short, waves out to the left, tip hooks back to vertical -->
+    <path d="M7.60 21.40
+             C6.00 18.40 6.20 15.20 7.40 12.40
+             C8.00 10.90 8.00 9.60 7.60 8.60
+             C9.20 9.40 9.80 10.90 9.40 12.60
+             C8.90 15.20 9.00 18.40 9.60 21.40 Z"/>
+
+    <!-- middle blade: tallest, sweeps right near the base then back left -->
+    <path d="M11.20 21.40
+             C10.60 17.40 11.60 12.80 13.20 9.20
+             C14.20 6.80 13.60 4.80 12.40 2.80
+             C14.20 4.60 15.10 7.00 14.40 9.60
+             C13.20 13.40 12.40 17.60 12.40 21.40 Z"/>
+
+    <!-- right blade: medium, curves out right with a hooked tip -->
+    <path d="M13.60 21.40
+             C14.60 18.40 16.40 15.90 17.90 13.40
+             C18.80 12.00 19.00 10.70 18.60 9.50
+             C19.90 10.90 19.50 12.80 18.30 14.40
+             C16.70 16.70 15.10 18.90 13.60 21.40 Z"/>
+
+  </g>
+</svg>

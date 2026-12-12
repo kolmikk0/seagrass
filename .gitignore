@@ -1,0 +1,8 @@
+seagrass
+*.o
+*.a
+*.so
+/build/
+.direnv/
+imgui.ini
+.projectile
